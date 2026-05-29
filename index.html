@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Евстропов О.П. — Торговый дом в Тоншаево</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik+Glitch&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Work+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #faf3e0;
+            background-image: repeating-linear-gradient(45deg, #e9e0cf 0px, #e9e0cf 1px, transparent 1px, transparent 12px);
+            font-family: 'Work Sans', sans-serif;
+            color: #1e2a2f;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 30px;
+        }
+
+        /* ========== РВАНЫЙ ХЕДЕР ========== */
+        .header-ripped {
+            background: #2c423f;
+            color: #f4e8d3;
+            padding: 2rem 2rem 3rem;
+            clip-path: polygon(0% 0%, 100% 0%, 100% 85%, 95% 100%, 90% 85%, 85% 100%, 80% 85%, 75% 100%, 70% 85%, 65% 100%, 60% 85%, 55% 100%, 50% 85%, 45% 100%, 40% 85%, 35% 100%, 30% 85%, 25% 100%, 20% 85%, 15% 100%, 10% 85%, 5% 100%, 0% 85%);
+            margin-bottom: 3rem;
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        .title-grunge h1 {
+            font-family: 'Rubik Glitch', monospace;
+            font-size: 3rem;
+            letter-spacing: -2px;
+            font-weight: 400;
+            color: #ffc857;
+            text-shadow: 3px 3px 0 #a0522d;
+        }
+        .title-grunge p {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.9rem;
+        }
+        .header-contact {
+            text-align: right;
+        }
+        .header-contact a {
+            color: #ffc857;
+            text-decoration: none;
+        }
+
+        /* ========== ОСНОВНАЯ СЕТКА ========== */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        .info-sidebar {
+            background: #fffcf5;
+            border: 2px solid #2c423f;
+            padding: 1.5rem;
+            box-shadow: 8px 8px 0 #2c423f;
+        }
+        .info-sidebar h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            border-left: 6px solid #ff7e33;
+            padding-left: 12px;
+            margin-bottom: 1rem;
+        }
+        .badge-okved {
+            background: #2c423f;
+            color: #ffc857;
+            padding: 0.2rem 0.6rem;
+            font-family: monospace;
+            display: inline-block;
+            margin-right: 0.3rem;
+            margin-bottom: 0.3rem;
+            font-size: 0.8rem;
+        }
+        .goods-showcase {
+            background: #fffcf5;
+            border: 2px solid #2c423f;
+            padding: 1.5rem;
+            box-shadow: -8px 8px 0 #2c423f;
+        }
+        .goods-category {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin: 1rem 0;
+        }
+        .cat-tag {
+            background: #ffe6cc;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            border: 1px solid #c0a080;
+            transition: 0.1s;
+        }
+        .cat-tag i {
+            color: #b45f2b;
+        }
+        .cat-tag:hover {
+            background: #ffd4a8;
+            transform: scale(0.98);
+        }
+
+        /* ========== СТЕЛЛАЖИ (расширенные) ========== */
+        .shelves {
+            background: #e6dcca;
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 4px double #2c423f;
+        }
+        .shelves h2 {
+            font-family: 'Space Mono', monospace;
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .shelf-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        .shelf-item {
+            background: #f4e8d3;
+            border: 1px solid #b87c4f;
+            padding: 0.7rem 1rem;
+            width: 160px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        .shelf-item:hover {
+            background: #ffedd5;
+            border-color: #ff7e33;
+        }
+        .shelf-label {
+            font-size: 0.7rem;
+            color: #7a5a3a;
+            display: block;
+        }
+
+        /* ========== ДОПОЛНИТЕЛЬНЫЕ БЛОКИ ========== */
+        .stats-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+            justify-content: space-between;
+        }
+        .stat-card {
+            background: #fdf8ef;
+            border: 1px solid #2c423f;
+            padding: 1rem;
+            flex: 1;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        .stat-card small {
+            display: block;
+            font-weight: normal;
+            font-size: 0.8rem;
+        }
+        .quote-block {
+            background: #fff9ed;
+            border-left: 6px solid #ff7e33;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            font-style: italic;
+        }
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        .faq-item {
+            background: #fdf3e4;
+            padding: 1rem;
+            border: 1px solid #d6c7b2;
+        }
+        .faq-item strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #2c423f;
+        }
+
+        /* ========== ФОРМА ========== */
+        .form-envelope {
+            background: #fff9ed;
+            border: 2px dashed #2c423f;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        .form-envelope input, .form-envelope textarea {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            background: #fff;
+            border: 1px solid #bba88a;
+            font-family: monospace;
+        }
+        .form-envelope button {
+            background: #2c423f;
+            color: #ffc857;
+            border: none;
+            padding: 0.8rem;
+            width: 100%;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1rem;
+            border-top: 3px dotted #2c423f;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 800px) {
+            .main-grid { grid-template-columns: 1fr; }
+            .title-grunge h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header-ripped">
+    <div class="container header-content">
+        <div class="title-grunge">
+            <h1>ЕВСТРОПОВЪ<br><span style="font-size:1.4rem;">торговый домъ</span></h1>
+            <p>с 2022 года в Тоншаево — опт и снабжение</p>
+        </div>
+        <div class="header-contact">
+            <span style="font-size:0.8rem;">Нижегородская обл., р.п. Тоншаево, ул. Советская, 12</span>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Основная сетка -->
+    <div class="main-grid">
+        <div class="info-sidebar">
+            <h3>ИП Евстропов Олег Петрович</h3>
+            <p>🎯 Регистрация: <strong>17 мая 2022 года</strong></p>
+            <p>📍 Адрес: <strong>Нижегородская область, Тоншаевский район, р.п. Тоншаево</strong></p>
+            <p>📦 Основной ОКВЭД: <span class="badge-okved">46.73</span> — оптовая торговля лесоматериалами, стройматериалами и сантехническим оборудованием</p>
+            <p>🔧 Дополнительные ОКВЭД:</p>
+            <div>
+                <span class="badge-okved">45.31</span> автодетали<br>
+                <span class="badge-okved">46.41</span> текстиль<br>
+                <span class="badge-okved">43.99</span> строительные спецработы
+            </div>
+            <hr style="margin: 1rem 0; border-color:#e0cfb5;">
+            <p><i class="fas fa-truck"></i> Работаем с юр. лицами и ИП. Отгрузка от 1 тонны. Доставка по всей России.</p>
+        </div>
+        <div class="goods-showcase">
+            <h3>Товарные группы (опт)</h3>
+            <div class="goods-category">
+                <div class="cat-tag"><i class="fas fa-tree"></i> Пиломатериалы</div>
+                <div class="cat-tag"><i class="fas fa-hard-hat"></i> Стройматериалы</div>
+                <div class="cat-tag"><i class="fas fa-toilet"></i> Сантехника</div>
+                <div class="cat-tag"><i class="fas fa-car"></i> Автозапчасти</div>
+                <div class="cat-tag"><i class="fas fa-tshirt"></i> Текстиль</div>
+                <div class="cat-tag"><i class="fas fa-paint-roller"></i> Отделочные материалы</div>
+                <div class="cat-tag"><i class="fas fa-oil-can"></i> Расходники для авто</div>
+                <div class="cat-tag"><i class="fas fa-couch"></i> Мебельные комплектующие</div>
+                <div class="cat-tag"><i class="fas fa-bolt"></i> Электротовары</div>
+                <div class="cat-tag"><i class="fas fa-tools"></i> Инструмент</div>
+            </div>
+            <p style="margin-top: 1.5rem;"><i class="fas fa-ruble-sign"></i> <strong>Гибкая система скидок:</strong> от 3% при заказе от 50 000 ₽, до 8% для постоянных клиентов.</p>
+        </div>
+    </div>
+
+    <!-- Расширенные "стеллажи" с ценами -->
+    <div class="shelves">
+        <h2>📦 АКТУАЛЬНЫЕ ПОЗИЦИИ НА СКЛАДЕ (июнь 2025)</h2>
+        <div class="shelf-row">
+            <div class="shelf-item">Доска обрезная <span class="shelf-label">сосна 50х150х6000</span> <span class="shelf-label">от 13 200 ₽/м³</span></div>
+            <div class="shelf-item">Брус 100х100 <span class="shelf-label">ест. влажность</span> <span class="shelf-label">от 14 500 ₽/м³</span></div>
+            <div class="shelf-item">Фанера ФК 10мм <span class="shelf-label">1525х1525</span> <span class="shelf-label">1 280 ₽/лист</span></div>
+            <div class="shelf-item">OSB-3 <span class="shelf-label">2500х1250х9мм</span> <span class="shelf-label">890 ₽/лист</span></div>
+            <div class="shelf-item">Кирпич керамический <span class="shelf-label">М-150</span> <span class="shelf-label">16 ₽/шт</span></div>
+        </div>
+        <div class="shelf-row">
+            <div class="shelf-item">Радиаторы Rifar <span class="shelf-label">биметалл 10 сек</span> <span class="shelf-label">8 750 ₽</span></div>
+            <div class="shelf-item">Масло моторное 5W-40 <span class="shelf-label">4л, полусинтетика</span> <span class="shelf-label">1 250 ₽</span></div>
+            <div class="shelf-item">Фильтр масляный <span class="shelf-label">Mann/Fram</span> <span class="shelf-label">от 280 ₽</span></div>
+            <div class="shelf-item">Постельное бельё <span class="shelf-label">бязь, 1.5 спальное</span> <span class="shelf-label">890 ₽/комплект</span></div>
+            <div class="shelf-item">Спецодежда <span class="shelf-label">куртка утеплённая</span> <span class="shelf-label">2 300 ₽</span></div>
+        </div>
+        <div class="shelf-row">
+            <div class="shelf-item">Гипсокартон Кнауф <span class="shelf-label">2500х1200х12.5</span> <span class="shelf-label">420 ₽/лист</span></div>
+            <div class="shelf-item">Цемент М500 <span class="shelf-label">50 кг</span> <span class="shelf-label">380 ₽/мешок</span></div>
+            <div class="shelf-item">Тормозные колодки <span class="shelf-label">на популярные авто</span> <span class="shelf-label">от 1 200 ₽/компл</span></div>
+            <div class="shelf-item">Полотенца махровые <span class="shelf-label">опт, 30х70</span> <span class="shelf-label">180 ₽/шт</span></div>
+        </div>
+        <div style="text-align: center; margin-top: 1rem;">⬇️ Полный прайс-лист с сезонными скидками — по запросу</div>
+    </div>
+
+    <!-- Блок "Почему клиенты выбирают нас" с цифрами -->
+    <div class="stats-row">
+        <div class="stat-card"><span style="font-size:2rem;">✅</span><br>Более <strong>20</strong> постоянных клиентов <small>за 3 года</small></div>
+        <div class="stat-card"><span style="font-size:2rem;">📦</span><br>Складской запас <strong>800+</strong> наименований <small>постоянное наличие</small></div>
+        <div class="stat-card"><span style="font-size:2rem;">⏱️</span><br>Отгрузка за <strong>24 часа</strong> <small>после оплаты</small></div>
+    </div>
+
+
+    <!-- Вертикальная временная шкала (расширенная) -->
+    <h3 style="font-size: 1.8rem; margin-top: 2rem;">📆 История развития</h3>
+    <div style="display: flex; flex-direction: column; gap: 0.8rem; background: #fdf8ef; padding: 1.5rem; border-left: 6px solid #ff7e33; margin: 1rem 0 2rem 0;">
+        <div><span style="font-weight:800; background:#2c423f; color:#ffc857; padding:0.2rem 0.6rem;">2022</span> — Регистрация ИП, начало оптовой торговли пиломатериалами и стройматериалами.</div>
+        <div><span style="font-weight:800; background:#2c423f; color:#ffc857; padding:0.2rem 0.6rem;">2023</span> — Расширение ассортимента: автозапчасти, текстиль, сантехника.</div>
+        <div><span style="font-weight:800; background:#2c423f; color:#ffc857; padding:0.2rem 0.6rem;">2024</span> — Запуск направления строительных спецработ (ОКВЭД 43.99). Получение статуса системного поставщика для нескольких стройфирм.</div>
+    </div>
+
+    <!-- Часто задаваемые вопросы (FAQ) -->
+    <h3 style="font-size: 1.8rem;">❓ Часто спрашивают</h3>
+    <div class="faq-grid">
+        <div class="faq-item"><strong>Работаете ли вы с НДС?</strong> Да, работаем с НДС и без НДС. Предоставляем все закрывающие документы.</div>
+        <div class="faq-item"><strong>Есть ли минимальная сумма заказа?</strong> Отгрузка от 10 000 ₽, но для новых клиентов возможен индивидуальный подход.</div>
+        <div class="faq-item"><strong>Можете доставить в другой регион?</strong> Да, отправляем транспортными компаниями (ПЭК, Деловые линии).</div>
+        <div class="faq-item"><strong>Как получить прайс-лист?</strong> Оставьте заявку в форме ниже — вышлем в течение часа.</div>
+    </div>
+
+    <!-- Форма заявки (оставляем как есть, но добавляем чёткость) -->
+    <div class="form-envelope">
+        <h3 style="font-family: monospace;">✉️ ЗАПРОС ОПТОВОГО ПРАЙС-ЛИСТА</h3>
+        <p>Укажите, какие товары вас интересуют, и мы пришлём коммерческое предложение</p>
+        <form id="customForm">
+            <input type="text" placeholder="Компания / Имя" id="reqName" required>
+            <input type="text" placeholder="Телефон или e-mail" id="reqContact" required>
+            <textarea rows="2" placeholder="Интересующие категории: лес, сантехника, автозапчасти, текстиль... (можно указать конкретные позиции)"></textarea>
+            <button type="submit">Отправить →</button>
+        </form>
+    </div>
+
+    <footer>
+        <p>© 2025 ИП Евстропов Олег Петрович | ИНН/ОГРНИП по запросу | Тоншаево, Нижегородская область</p>
+        <p>ОКВЭД 46.73, 45.31, 46.41, 43.99. Оптовая торговля лесоматериалами, стройматериалами, автодеталями, текстилем, сантехникой. Строительные специализированные работы.</p>
+        <p>Время работы: пн-пт 9:00 – 18:00, сб 10:00 – 14:00 (склад)</p>
+    </footer>
+</div>
+
+<script>
+    document.getElementById('customForm')?.addEventListener('submit', function(e) {
+        e.preventDefault();
+        let name = document.getElementById('reqName').value.trim();
+        let contact = document.getElementById('reqContact').value.trim();
+        if(!name || !contact) {
+            alert('Пожалуйста, заполните контактные данные');
+            return;
+        }
+        alert(`Спасибо, ${name}! Мы отправим прайс-лист на указанный контакт в течение рабочего дня.`);
+        this.reset();
+    });
+</script>
+</body>
+</html>
